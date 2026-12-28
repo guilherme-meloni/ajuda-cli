@@ -10,7 +10,7 @@
 #
 # Um cheatsheet interativo e estiloso para o terminal.
 # Autor: Guilherme Meloni (github.com/guilherme-meloni)
-# Versão: 3.1 (Conteúdo restaurado)
+# Versão: 3.2
 #
 # Requisitos: fzf, Nerd Fonts, Terminal com suporte a True Color
 #
@@ -145,15 +145,18 @@ function check_dependencies() {
 
 function display_page() {
     local category_key="$1"
-    clear
+    clear 2>/dev/null || true
     printf "${MAUVE}%s${RESET}\n\n" "${PAGE_CONFIG[$category_key]}"
     printf "%b" "${CATEGORIES[$category_key]}"
 }
 
+# Ordem fixa do menu (array associativo não garante ordem)
+MENU_ORDER=(pacman aur git zsh yazi tmux system)
+
 function main_menu() {
-    local options
-    # Gera as opções do menu dinamicamente a partir das chaves de PAGE_CONFIG
-    for key in "${!PAGE_CONFIG[@]}"; do
+    local options=""
+    # Gera as opções do menu na ordem definida em MENU_ORDER
+    for key in "${MENU_ORDER[@]}"; do
         options+="${PAGE_CONFIG[$key]}\n"
     done
     options+="${RED}${ICONS[exit]} Sair${RESET}"
@@ -177,7 +180,7 @@ function main_menu() {
     fi
     
     # Itera sobre a configuração para encontrar a chave da categoria selecionada
-    for key in "${!PAGE_CONFIG[@]}"; do
+    for key in "${MENU_ORDER[@]}"; do
         # Compara a seleção (sem códigos de cor) com o título da config
         if [[ "$(echo "$selection" | sed 's/\x1b\[[0-9;]*m//g')" == "$(echo "${PAGE_CONFIG[$key]}" | sed 's/\x1b\[[0-9;]*m//g')" ]]; then
             display_page "$key"
@@ -198,6 +201,6 @@ while main_menu; do
     : # O loop continua enquanto main_menu retornar 0 (sucesso)
 done
 
-clear
+clear 2>/dev/null || true
 printf "${GREEN}Até logo!${RESET}\n"
 exit 0

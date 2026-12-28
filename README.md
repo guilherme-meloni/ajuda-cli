@@ -60,7 +60,7 @@ Tudo isso com uma interface limpa, ícones informativos e a belíssima paleta de
 
 1.  **Clone o repositório:**
     ```bash
-    git clone [https://github.com/guilherme-meloni/ajuda-cli.git](https://github.com/guilherme-meloni/ajuda-cli.git)
+    git clone https://github.com/guilherme-meloni/ajuda-cli.git
     cd ajuda-cli
     ```
 
